@@ -1,39 +1,164 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini Quiz IA</title>
+  <title>Quiz Éducatif Côte d'Ivoire</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #F8F5FF; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-    .app { background: #FFFFFF; padding: 28px; border-radius: 14px; width: 90%; max-width: 380px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.1); border-top: 6px solid #8E6CEF; }
-    h1 { color: #6E4EC9; font-size: 22px; margin-bottom: 10px; }
-    p { color: #333333; font-size: 16px; margin-bottom: 20px; }
-    button { display: block; width: 100%; background: #8E6CEF; color: #FFFFFF; border: none; padding: 12px; margin-bottom: 10px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    button:hover { background: #FF6B00; }
-    #resultat { font-weight: bold; margin-top: 15px; font-size: 16px; }
+    :root { --orange: #FF8200; --blanc: #FFFFFF; --vert: #009A44; --fond: #F4F7F5; --texte: #1E293B; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: var(--fond); color: var(--texte); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+    .container { background: var(--blanc); width: 100%; max-width: 440px; border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #E2E8F0; }
+    .drapeau { display: flex; height: 10px; width: 100%; }
+    .drapeau div { flex: 1; }
+    .bg-o { background: var(--orange); } .bg-b { background: var(--blanc); } .bg-v { background: var(--vert); }
+    .header { background: linear-gradient(135deg, var(--orange), #E57200); color: var(--blanc); padding: 20px; text-align: center; }
+    .header h1 { font-size: 22px; margin-bottom: 5px; }
+    .header p { font-size: 13px; }
+    .content { padding: 22px; }
+    .badge { display: inline-block; background: #E6F5EC; color: var(--vert); font-weight: bold; font-size: 12px; padding: 5px 12px; border-radius: 20px; margin-bottom: 14px; }
+    .accueil-txt { font-size: 15px; line-height: 1.5; color: #475569; margin-bottom: 22px; }
+    .btn-main { display: block; width: 100%; background: var(--vert); color: var(--blanc); border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    .progress-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; color: #64748B; margin-bottom: 8px; }
+    .progress-bar { width: 100%; height: 8px; background: #E2E8F0; border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+    .progress-fill { height: 100%; background: var(--orange); width: 0%; transition: width 0.3s; }
+    .categorie { font-size: 12px; text-transform: uppercase; color: var(--orange); font-weight: bold; margin-bottom: 6px; }
+    .question-txt { font-size: 18px; font-weight: bold; line-height: 1.4; margin-bottom: 16px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn { width: 100%; text-align: left; background: var(--blanc); border: 2px solid #E2E8F0; padding: 12px 14px; border-radius: 10px; font-size: 15px; color: var(--texte); cursor: pointer; }
+    .option-btn.correct { background: #E6F5EC; border-color: var(--vert); color: #00662C; font-weight: bold; }
+    .option-btn.incorrect { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+    .explication { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 14px; background: #F8FAFC; border-left: 4px solid var(--vert); display: none; }
+    .btn-next { margin-top: 16px; display: none; width: 100%; background: var(--orange); color: var(--blanc); border: none; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .score-cercle { width: 110px; height: 110px; border-radius: 50%; border: 6px solid var(--vert); display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto 16px auto; background: #F4FBF7; }
+    .score-chiffre { font-size: 28px; font-weight: bold; color: var(--vert); }
+    .score-label { font-size: 12px; color: #64748B; }
+    .msg-final { text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+    .conseil-final { text-align: center; font-size: 14px; color: #475569; margin-bottom: 20px; }
+    .cache { display: none; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <h1>Quiz Rapide</h1>
-    <p>Quel langage sert à mettre les couleurs et le style sur une page web ?</p>
-    <button onclick="verifier('HTML')">HTML</button>
-    <button onclick="verifier('CSS')">CSS</button>
-    <button onclick="verifier('Git')">Git</button>
-    <div id="resultat"></div>
+  <div class="container">
+    <div class="drapeau"><div class="bg-o"></div><div class="bg-b"></div><div class="bg-v"></div></div>
+    <div class="header">
+      <h1>Défi Savoir CI</h1>
+      <p>Culture Générale, Histoire, Géographie & Numérique</p>
+    </div>
+
+    <div id="ecran-accueil" class="content" style="text-align: center;">
+      <span class="badge">Élèves & Étudiants • Côte d'Ivoire</span>
+      <p class="accueil-txt">Teste tes connaissances sur la Côte d'Ivoire, son histoire, sa géographie et le numérique en 8 questions rapides.</p>
+      <button class="btn-main" onclick="demarrerQuiz()">Commencer le Quiz</button>
+    </div>
+
+    <div id="ecran-quiz" class="content cache">
+      <div class="progress-info">
+        <span id="numero-question">Question 1 / 8</span>
+        <span id="score-actuel">Score : 0</span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="categorie" class="categorie"></div>
+      <div id="question-texte" class="question-txt"></div>
+      <div id="options" class="options"></div>
+      <div id="explication" class="explication"></div>
+      <button id="btn-suivant" class="btn-next" onclick="questionSuivante()">Question suivante →</button>
+    </div>
+
+    <div id="ecran-resultat" class="content cache">
+      <div class="score-cercle">
+        <span id="score-final" class="score-chiffre">0/8</span>
+        <span class="score-label">Points</span>
+      </div>
+      <div id="message-final" class="msg-final"></div>
+      <p id="conseil-final" class="conseil-final"></p>
+      <button class="btn-main" onclick="demarrerQuiz()">Recommencer le Quiz</button>
+    </div>
   </div>
 
-  <script>
-    function verifier(choix) {
-      const zone = document.getElementById("resultat");
-      if (choix === "CSS") {
-        zone.style.color = "#2E7D32";
-        zone.textContent = "Bravo ! Le CSS gère bien le design et les couleurs.";
+   <script>
+    const questions = [
+      { categorie: "Géographie • Côte d'Ivoire", question: "Quelle est la capitale politique et administrative de la Côte d'Ivoire ?", options: ["Abidjan", "Bouaké", "Yamoussoukro", "San-Pédro"], reponse: 2, explication: "Yamoussoukro est la capitale politique depuis 1983, tandis qu'Abidjan est la capitale économique." },
+      { categorie: "Histoire • Côte d'Ivoire", question: "En quelle année la Côte d'Ivoire a-t-elle accédé à l'indépendance ?", options: ["7 août 1960", "7 décembre 1960", "15 août 1958", "1er janvier 1962"], reponse: 0, explication: "L'indépendance a été proclamée le 7 août 1960 par le président Félix Houphouët-Boigny." },
+      { categorie: "Culture & Symboles", question: "Quelle est la devise officielle de la République de Côte d'Ivoire ?", options: ["Unité - Travail - Progrès", "Union - Discipline - Travail", "Paix - Justice - Liberté", "Fraternité - Travail - Paix"], reponse: 1, explication: "La devise nationale est « Union - Discipline - Travail »." },
+      { categorie: "Géographie • Relief", question: "Quel est le point culminant de la Côte d'Ivoire ?", options: ["Le Mont Tonkoui", "Le Mont Nimba", "Le Mont Korhogo", "La Dent de Man"], reponse: 1, explication: "Le Mont Nimba culmine à 1 752 mètres d'altitude à l'ouest du pays." },
+      { categorie: "Économie & Agriculture", question: "De quelle matière première agricole la Côte d'Ivoire est-elle le 1er producteur mondial ?", options: ["Le café", "L'hévéa", "Le cacao", "L'ananas"], reponse: 2, explication: "La Côte d'Ivoire assure environ 40 % de la production mondiale de fèves de cacao." },
+      { categorie: "Patrimoine Mondial", question: "Quelle ville historique ivoirienne est classée au patrimoine mondial de l'UNESCO ?", options: ["Grand-Bassam", "Kong", "Bondoukou", "Assinie"], reponse: 0, explication: "Le quartier historique de Grand-Bassam est inscrit à l'UNESCO depuis 2012." },
+      { categorie: "Numérique & Codage", question: "Quel langage donne la structure (titres, textes, boutons) d'une page web ?", options: ["CSS", "HTML", "Python", "Git"], reponse: 1, explication: "Le HTML construit le squelette et le contenu d'une page web." },
+      { categorie: "Culture & Sport", question: "Combien de Coupes d'Afrique des Nations (CAN) la Côte d'Ivoire a-t-elle remportées ?", options: ["1 (1992)", "2 (1992 et 2015)", "3 (1992, 2015 et 2023)", "4"], reponse: 2, explication: "Les Éléphants comptent trois étoiles : 1992, 2015 et 2023." }
+    ];
+
+    let indexActuel = 0, score = 0;
+
+    function demarrerQuiz() {
+      indexActuel = 0; score = 0;
+      document.getElementById("ecran-accueil").classList.add("cache");
+      document.getElementById("ecran-resultat").classList.add("cache");
+      document.getElementById("ecran-quiz").classList.remove("cache");
+      afficherQuestion();
+    }
+
+    function afficherQuestion() {
+      const q = questions[indexActuel];
+      document.getElementById("numero-question").textContent = "Question " + (indexActuel + 1) + " / " + questions.length;
+      document.getElementById("score-actuel").textContent = "Score : " + score;
+      document.getElementById("progress-fill").style.width = ((indexActuel / questions.length) * 100) + "%";
+      document.getElementById("categorie").textContent = q.categorie;
+      document.getElementById("question-texte").textContent = q.question;
+      const zoneOptions = document.getElementById("options");
+      zoneOptions.innerHTML = "";
+      document.getElementById("explication").style.display = "none";
+      document.getElementById("btn-suivant").style.display = "none";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => verifierReponse(i, btn);
+        zoneOptions.appendChild(btn);
+      });
+    }
+
+    function verifierReponse(choixIndex, boutonClique) {
+      const q = questions[indexActuel];
+      const tousBoutons = document.querySelectorAll(".option-btn");
+      tousBoutons.forEach(btn => btn.disabled = true);
+      if (choixIndex === q.reponse) {
+        boutonClique.classList.add("correct");
+        score++;
+        document.getElementById("score-actuel").textContent = "Score : " + score;
       } else {
-        zone.style.color = "#FF6B00";
-        zone.textContent = "Raté ! Essaie encore.";
+        boutonClique.classList.add("incorrect");
+        tousBoutons[q.reponse].classList.add("correct");
+      }
+      const zoneExplication = document.getElementById("explication");
+      zoneExplication.textContent = q.explication;
+      zoneExplication.style.display = "block";
+      const btnSuivant = document.getElementById("btn-suivant");
+      btnSuivant.textContent = (indexActuel === questions.length - 1) ? "Voir mon score final →" : "Question suivante →";
+      btnSuivant.style.display = "block";
+    }
+
+    function questionSuivante() {
+      indexActuel++;
+      if (indexActuel < questions.length) afficherQuestion();
+      else afficherResultat();
+    }
+
+    function afficherResultat() {
+      document.getElementById("ecran-quiz").classList.add("cache");
+      document.getElementById("ecran-resultat").classList.remove("cache");
+      document.getElementById("score-final").textContent = score + "/" + questions.length;
+      const msg = document.getElementById("message-final");
+      const conseil = document.getElementById("conseil-final");
+      if (score >= 7) {
+        msg.textContent = "Excellent travail !"; msg.style.color = "#009A44";
+        conseil.textContent = "Tu maîtrises très bien la culture générale ivoirienne et le numérique.";
+      } else if (score >= 4) {
+        msg.textContent = "Bon résultat !"; msg.style.color = "#FF8200";
+        conseil.textContent = "Tu as de bonnes bases. Rejoue pour viser le 8/8 !";
+      } else {
+        msg.textContent = "Continue d'apprendre !"; msg.style.color = "#FF8200";
+        conseil.textContent = "Recommence le quiz pour mémoriser les bonnes réponses.";
       }
     }
   </script>
