@@ -1,1 +1,41 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Quiz IA</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #F8F5FF; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .app { background: #FFFFFF; padding: 28px; border-radius: 14px; width: 90%; max-width: 380px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.1); border-top: 6px solid #8E6CEF; }
+    h1 { color: #6E4EC9; font-size: 22px; margin-bottom: 10px; }
+    p { color: #333333; font-size: 16px; margin-bottom: 20px; }
+    button { display: block; width: 100%; background: #8E6CEF; color: #FFFFFF; border: none; padding: 12px; margin-bottom: 10px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #FF6B00; }
+    #resultat { font-weight: bold; margin-top: 15px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Quiz Rapide</h1>
+    <p>Quel langage sert à mettre les couleurs et le style sur une page web ?</p>
+    <button onclick="verifier('HTML')">HTML</button>
+    <button onclick="verifier('CSS')">CSS</button>
+    <button onclick="verifier('Git')">Git</button>
+    <div id="resultat"></div>
+  </div>
+
+  <script>
+    function verifier(choix) {
+      const zone = document.getElementById("resultat");
+      if (choix === "CSS") {
+        zone.style.color = "#2E7D32";
+        zone.textContent = "Bravo ! Le CSS gère bien le design et les couleurs.";
+      } else {
+        zone.style.color = "#FF6B00";
+        zone.textContent = "Raté ! Essaie encore.";
+      }
+    }
+  </script>
+</body>
+</html>
