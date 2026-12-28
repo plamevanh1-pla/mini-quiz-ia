@@ -1,165 +1,326 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz Éducatif Côte d'Ivoire</title>
+   <title>Ivoir-quiz</title>
+  
   <style>
-    :root { --orange: #FF8200; --blanc: #FFFFFF; --vert: #009A44; --fond: #F4F7F5; --texte: #1E293B; }
+    :root { --orange: #FF8200; --blanc: #FFFFFF; --vert: #009A44; --fond: #F1F5F9; --texte: #1E293B; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; background: var(--fond); color: var(--texte); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
-    .container { background: var(--blanc); width: 100%; max-width: 440px; border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #E2E8F0; }
-    .drapeau { display: flex; height: 10px; width: 100%; }
+    body { font-family: Arial, sans-serif; background: var(--fond); color: var(--texte); display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { background: var(--blanc); width: 100%; max-width: 450px; min-height: 100vh; display: flex; flex-direction: column; box-shadow: 0 0 20px rgba(0,0,0,0.08); }
+    .drapeau { display: flex; height: 8px; width: 100%; }
     .drapeau div { flex: 1; }
     .bg-o { background: var(--orange); } .bg-b { background: var(--blanc); } .bg-v { background: var(--vert); }
-    .header { background: linear-gradient(135deg, var(--orange), #E57200); color: var(--blanc); padding: 20px; text-align: center; }
-    .header h1 { font-size: 22px; margin-bottom: 5px; }
-    .header p { font-size: 13px; }
-    .content { padding: 22px; }
-    .badge { display: inline-block; background: #E6F5EC; color: var(--vert); font-weight: bold; font-size: 12px; padding: 5px 12px; border-radius: 20px; margin-bottom: 14px; }
-    .accueil-txt { font-size: 15px; line-height: 1.5; color: #475569; margin-bottom: 22px; }
-    .btn-main { display: block; width: 100%; background: var(--vert); color: var(--blanc); border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; }
-    .progress-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; color: #64748B; margin-bottom: 8px; }
-    .progress-bar { width: 100%; height: 8px; background: #E2E8F0; border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
-    .progress-fill { height: 100%; background: var(--orange); width: 0%; transition: width 0.3s; }
-    .categorie { font-size: 12px; text-transform: uppercase; color: var(--orange); font-weight: bold; margin-bottom: 6px; }
-    .question-txt { font-size: 18px; font-weight: bold; line-height: 1.4; margin-bottom: 16px; }
-    .options { display: flex; flex-direction: column; gap: 10px; }
-    .option-btn { width: 100%; text-align: left; background: var(--blanc); border: 2px solid #E2E8F0; padding: 12px 14px; border-radius: 10px; font-size: 15px; color: var(--texte); cursor: pointer; }
-    .option-btn.correct { background: #E6F5EC; border-color: var(--vert); color: #00662C; font-weight: bold; }
-    .option-btn.incorrect { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
-    .explication { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 14px; background: #F8FAFC; border-left: 4px solid var(--vert); display: none; }
-    .btn-next { margin-top: 16px; display: none; width: 100%; background: var(--orange); color: var(--blanc); border: none; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    .score-cercle { width: 110px; height: 110px; border-radius: 50%; border: 6px solid var(--vert); display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto 16px auto; background: #F4FBF7; }
-    .score-chiffre { font-size: 28px; font-weight: bold; color: var(--vert); }
-    .score-label { font-size: 12px; color: #64748B; }
-    .msg-final { text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 8px; }
-    .conseil-final { text-align: center; font-size: 14px; color: #475569; margin-bottom: 20px; }
-    .cache { display: none; }
+    .header { background: linear-gradient(135deg, var(--orange), #E57200); color: var(--blanc); padding: 16px; text-align: center; }
+    .header h1 { font-size: 20px; margin-bottom: 3px; }
+    .header p { font-size: 12px; opacity: 0.95; }
+    .main-zone { flex: 1; padding: 18px; padding-bottom: 85px; overflow-y: auto; }
+    .badge { display: inline-block; background: #E6F5EC; color: var(--vert); font-weight: bold; font-size: 12px; padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; }
+    .btn-main { display: block; width: 100%; background: var(--vert); color: var(--blanc); border: none; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    
+    /* Chronomètre */
+    .chrono-box { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: bold; font-size: 13px; }
+    .chrono-badge { background: var(--vert); color: white; padding: 4px 10px; border-radius: 20px; font-size: 13px; transition: background 0.3s; }
+    .chrono-bar { width: 100%; height: 10px; background: #E2E8F0; border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+    .chrono-fill { height: 100%; width: 100%; background: var(--vert); transition: width 0.25s linear, background 0.3s; }
+
+    .categorie { font-size: 11px; text-transform: uppercase; color: var(--orange); font-weight: bold; margin-bottom: 5px; }
+    .question-txt { font-size: 17px; font-weight: bold; line-height: 1.4; margin-bottom: 16px; }
+
+    /* Boutons de réponses colorés */
+    .options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .option-btn { display: flex; align-items: center; width: 100%; text-align: left; border: none; padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: bold; color: #FFFFFF; cursor: pointer; transition: transform 0.1s, opacity 0.2s; }
+    .option-btn:active { transform: scale(0.98); }
+    .opt-0 { background: #2563EB; } /* Bleu */
+    .opt-1 { background: #FF8200; } /* Orange */
+    .opt-2 { background: #009A44; } /* Vert */
+    .opt-3 { background: #7C3AED; } /* Violet */
+    .lettre { background: rgba(255,255,255,0.25); width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 12px; font-size: 13px; flex-shrink: 0; }
+    .option-btn.dim { opacity: 0.35; }
+    .option-btn.bon { outline: 4px solid #16A34A; opacity: 1 !important; }
+    .option-btn.faux { background: #DC2626 !important; opacity: 1 !important; }
+
+    .explication { margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 13px; background: #F8FAFC; border-left: 4px solid var(--vert); display: none; }
+    .btn-next { margin-top: 14px; display: none; width: 100%; background: var(--orange); color: var(--blanc); border: none; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; }
+
+    /* Tables & Paramètres */
+    .card { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .card h3 { font-size: 15px; margin-bottom: 10px; color: var(--texte); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 6px; text-align: left; border-bottom: 1px solid #E2E8F0; }
+    th { color: var(--vert); font-weight: bold; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
+    .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 14px; }
+
+    /* Barre de navigation inférieure (Onglets) */
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 450px; background: var(--blanc); border-top: 1px solid #E2E8F0; display: flex; height: 62px; }
+    .nav-btn { flex: 1; background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: #64748B; cursor: pointer; }
+    .nav-btn.actif { color: var(--orange); border-top: 3px solid var(--orange); }
+    .nav-icon { font-size: 18px; margin-bottom: 2px; }
+    .cache { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app-shell">
     <div class="drapeau"><div class="bg-o"></div><div class="bg-b"></div><div class="bg-v"></div></div>
     <div class="header">
-      <h1>Défi Savoir CI</h1>
-      <p>Culture Générale, Histoire, Géographie & Numérique</p>
+      <h1 id="titre-app">Ivoir-quiz</h1>
+      
+      <p>Application Éducative • Côte d'Ivoire</p>
     </div>
 
-    <div id="ecran-accueil" class="content" style="text-align: center;">
-      <span class="badge">Élèves & Étudiants • Côte d'Ivoire</span>
-      <p class="accueil-txt">Teste tes connaissances sur la Côte d'Ivoire, son histoire, sa géographie et le numérique en 8 questions rapides.</p>
-      <button class="btn-main" onclick="demarrerQuiz()">Commencer le Quiz</button>
-    </div>
+    <div class="main-zone">
+      <!-- ONGLET 1 : QUIZ -->
+      <div id="tab-quiz">
+        <div id="ecran-accueil" style="text-align: center; padding-top: 15px;">
+          <span class="badge">Élèves & Étudiants • CI</span>
+          <h2 style="font-size: 20px; margin-bottom: 10px;">Prêt pour le défi, <span id="nom-affiche">Élève</span> ?</h2>
+          <p style="font-size: 14px; color: #475569; line-height: 1.5; margin-bottom: 20px;">
+            Réponds aux questions avant la fin du chronomètre. Chaque bonne réponse augmente ton score dans le classement !
+          </p>
+          <button class="btn-main" onclick="demarrerQuiz()">▶ Démarrer le Quiz</button>
+        </div>
 
-    <div id="ecran-quiz" class="content cache">
-      <div class="progress-info">
-        <span id="numero-question">Question 1 / 8</span>
-        <span id="score-actuel">Score : 0</span>
+        <div id="ecran-jeu" class="cache">
+          <div class="chrono-box">
+            <span id="numero-question">Question 1 / 8</span>
+            <span id="chrono-texte" class="chrono-badge">⏱ 15s</span>
+            <span id="score-actuel">Score : 0</span>
+          </div>
+          <div class="chrono-bar"><div id="chrono-fill" class="chrono-fill"></div></div>
+          <div id="categorie" class="categorie"></div>
+          <div id="question-texte" class="question-txt"></div>
+          <div id="options" class="options"></div>
+          <div id="explication" class="explication"></div>
+          <button id="btn-suivant" class="btn-next" onclick="questionSuivante()">Question suivante →</button>
+        </div>
+
+        <div id="ecran-resultat" class="cache" style="text-align: center; padding-top: 15px;">
+          <div style="font-size: 42px; font-weight: bold; color: var(--vert); margin-bottom: 8px;" id="score-final">0 / 8</div>
+          <h3 id="message-final" style="margin-bottom: 8px;">Bravo !</h3>
+          <p id="conseil-final" style="font-size: 14px; color: #475569; margin-bottom: 20px;"></p>
+          <button class="btn-main" onclick="demarrerQuiz()">↻ Rejouer</button>
+        </div>
       </div>
-      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
-      <div id="categorie" class="categorie"></div>
-      <div id="question-texte" class="question-txt"></div>
-      <div id="options" class="options"></div>
-      <div id="explication" class="explication"></div>
-      <button id="btn-suivant" class="btn-next" onclick="questionSuivante()">Question suivante →</button>
+
+      <!-- ONGLET 2 : TABLE DES SCORES -->
+      <div id="tab-scores" class="cache">
+        <div class="card">
+          <h3>🏆 Table des Résultats</h3>
+          <table>
+            <thead>
+              <tr><th>Joueur</th><th>Score</th><th>Date</th></tr>
+            </thead>
+            <tbody id="table-scores-corps"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ONGLET 3 : PARAMÈTRES -->
+      <div id="tab-params" class="cache">
+        <div class="card">
+          <h3>⚙️ Paramètres de l'application</h3>
+          <div class="form-group">
+            <label>Nom de l'élève / étudiant :</label>
+            <input type="text" id="input-nom" placeholder="Ex: Kouassi Jean" onchange="sauverParams()">
+          </div>
+          <div class="form-group">
+            <label>Durée du chronomètre par question :</label>
+            <select id="select-chrono" onchange="sauverParams()">
+              <option value="10">10 secondes (Rapide)</option>
+              <option value="15" selected>15 secondes (Normal)</option>
+              <option value="25">25 secondes (Confort)</option>
+              <option value="0">Sans chronomètre</option>
+            </select>
+          </div>
+          <button class="btn-main" style="background: var(--orange);" onclick="sauverParams(true)">Enregistrer les paramètres</button>
+          <button class="btn-main" style="background: #DC2626; margin-top: 10px;" onclick="effacerScores()">Effacer la table des scores</button>
+        </div>
+      </div>
     </div>
 
-    <div id="ecran-resultat" class="content cache">
-      <div class="score-cercle">
-        <span id="score-final" class="score-chiffre">0/8</span>
-        <span class="score-label">Points</span>
-      </div>
-      <div id="message-final" class="msg-final"></div>
-      <p id="conseil-final" class="conseil-final"></p>
-      <button class="btn-main" onclick="demarrerQuiz()">Recommencer le Quiz</button>
-    </div>
+    <!-- BARRE DE NAVIGATION EN BAS -->
+    <nav class="bottom-nav">
+      <button class="nav-btn actif" id="nav-quiz" onclick="changerOnglet('quiz')"><span class="nav-icon">🎯</span>Quiz</button>
+      <button class="nav-btn" id="nav-scores" onclick="changerOnglet('scores')"><span class="nav-icon">📊</span>Scores</button>
+      <button class="nav-btn" id="nav-params" onclick="changerOnglet('params')"><span class="nav-icon">⚙️</span>Paramètres</button>
+    </nav>
   </div>
+  <script>
+    // MODIFIEZ LE NOM DE VOTRE APPLICATION ICI :
+    const NOM_APPLICATION = "Ivoir-quiz";
+    
 
-   <script>
+    document.getElementById("titre-app").textContent = NOM_APPLICATION;
+    document.title = NOM_APPLICATION;
+
     const questions = [
-      { categorie: "Géographie • Côte d'Ivoire", question: "Quelle est la capitale politique et administrative de la Côte d'Ivoire ?", options: ["Abidjan", "Bouaké", "Yamoussoukro", "San-Pédro"], reponse: 2, explication: "Yamoussoukro est la capitale politique depuis 1983, tandis qu'Abidjan est la capitale économique." },
-      { categorie: "Histoire • Côte d'Ivoire", question: "En quelle année la Côte d'Ivoire a-t-elle accédé à l'indépendance ?", options: ["7 août 1960", "7 décembre 1960", "15 août 1958", "1er janvier 1962"], reponse: 0, explication: "L'indépendance a été proclamée le 7 août 1960 par le président Félix Houphouët-Boigny." },
-      { categorie: "Culture & Symboles", question: "Quelle est la devise officielle de la République de Côte d'Ivoire ?", options: ["Unité - Travail - Progrès", "Union - Discipline - Travail", "Paix - Justice - Liberté", "Fraternité - Travail - Paix"], reponse: 1, explication: "La devise nationale est « Union - Discipline - Travail »." },
-      { categorie: "Géographie • Relief", question: "Quel est le point culminant de la Côte d'Ivoire ?", options: ["Le Mont Tonkoui", "Le Mont Nimba", "Le Mont Korhogo", "La Dent de Man"], reponse: 1, explication: "Le Mont Nimba culmine à 1 752 mètres d'altitude à l'ouest du pays." },
-      { categorie: "Économie & Agriculture", question: "De quelle matière première agricole la Côte d'Ivoire est-elle le 1er producteur mondial ?", options: ["Le café", "L'hévéa", "Le cacao", "L'ananas"], reponse: 2, explication: "La Côte d'Ivoire assure environ 40 % de la production mondiale de fèves de cacao." },
-      { categorie: "Patrimoine Mondial", question: "Quelle ville historique ivoirienne est classée au patrimoine mondial de l'UNESCO ?", options: ["Grand-Bassam", "Kong", "Bondoukou", "Assinie"], reponse: 0, explication: "Le quartier historique de Grand-Bassam est inscrit à l'UNESCO depuis 2012." },
-      { categorie: "Numérique & Codage", question: "Quel langage donne la structure (titres, textes, boutons) d'une page web ?", options: ["CSS", "HTML", "Python", "Git"], reponse: 1, explication: "Le HTML construit le squelette et le contenu d'une page web." },
-      { categorie: "Culture & Sport", question: "Combien de Coupes d'Afrique des Nations (CAN) la Côte d'Ivoire a-t-elle remportées ?", options: ["1 (1992)", "2 (1992 et 2015)", "3 (1992, 2015 et 2023)", "4"], reponse: 2, explication: "Les Éléphants comptent trois étoiles : 1992, 2015 et 2023." }
+      { categorie: "Géographie • CI", question: "Quelle est la capitale politique et administrative de la Côte d'Ivoire ?", options: ["Abidjan", "Bouaké", "Yamoussoukro", "San-Pédro"], reponse: 2, explication: "Yamoussoukro est la capitale politique depuis 1983." },
+      { categorie: "Histoire • CI", question: "En quelle année la Côte d'Ivoire a-t-elle accédé à l'indépendance ?", options: ["7 août 1960", "7 décembre 1960", "15 août 1958", "1er janvier 1962"], reponse: 0, explication: "L'indépendance a été proclamée le 7 août 1960." },
+      { categorie: "Culture & Symboles", question: "Quelle est la devise officielle de la Côte d'Ivoire ?", options: ["Unité - Travail - Progrès", "Union - Discipline - Travail", "Paix - Justice - Liberté", "Fraternité - Travail - Paix"], reponse: 1, explication: "La devise nationale est « Union - Discipline - Travail »." },
+      { categorie: "Géographie • Relief", question: "Quel est le point culminant de la Côte d'Ivoire ?", options: ["Le Mont Tonkoui", "Le Mont Nimba", "Le Mont Korhogo", "La Dent de Man"], reponse: 1, explication: "Le Mont Nimba culmine à 1 752 mètres d'altitude." },
+      { categorie: "Économie", question: "De quelle matière première agricole la Côte d'Ivoire est-elle le 1er producteur mondial ?", options: ["Le café", "L'hévéa", "Le cacao", "L'ananas"], reponse: 2, explication: "La Côte d'Ivoire produit environ 40 % du cacao mondial." },
+      { categorie: "Patrimoine", question: "Quelle ville historique ivoirienne est classée à l'UNESCO ?", options: ["Grand-Bassam", "Kong", "Bondoukou", "Assinie"], reponse: 0, explication: "Le quartier historique de Grand-Bassam est inscrit à l'UNESCO." },
+      { categorie: "Numérique", question: "Quel langage donne la structure d'une page web ?", options: ["CSS", "HTML", "Python", "Git"], reponse: 1, explication: "Le HTML construit le squelette d'une page web." },
+      { categorie: "Sport • CAN", question: "Combien de Coupes d'Afrique des Nations (CAN) la Côte d'Ivoire a-t-elle gagnées ?", options: ["1", "2", "3", "4"], reponse: 2, explication: "Trois étoiles : 1992, 2015 et 2023." }
     ];
 
-    let indexActuel = 0, score = 0;
+    let indexActuel = 0, score = 0, timer = null, tempsMax = 15, tempsRestant = 15;
+    let nomJoueur = "Élève", historiqueScores = [];
+
+    try {
+      nomJoueur = localStorage.getItem("ci_nom") || "Élève";
+      tempsMax = parseInt(localStorage.getItem("ci_chrono") || "15", 10);
+      historiqueScores = JSON.parse(localStorage.getItem("ci_scores") || "[]");
+    } catch (e) {}
+
+    document.getElementById("nom-affiche").textContent = nomJoueur;
+    document.getElementById("input-nom").value = nomJoueur === "Élève" ? "" : nomJoueur;
+    document.getElementById("select-chrono").value = String(tempsMax);
+
+    function changerOnglet(onglet) {
+      clearInterval(timer);
+      ["quiz", "scores", "params"].forEach(id => {
+        document.getElementById("tab-" + id).classList.add("cache");
+        document.getElementById("nav-" + id).classList.remove("actif");
+      });
+      document.getElementById("tab-" + onglet).classList.remove("cache");
+      document.getElementById("nav-" + onglet).classList.add("actif");
+      if (onglet === "scores") afficherTableScores();
+    }
+
+    function sauverParams(alerte) {
+      const valNom = document.getElementById("input-nom").value.trim();
+      nomJoueur = valNom || "Élève";
+      tempsMax = parseInt(document.getElementById("select-chrono").value, 10);
+      document.getElementById("nom-affiche").textContent = nomJoueur;
+      try {
+        localStorage.setItem("ci_nom", nomJoueur);
+        localStorage.setItem("ci_chrono", String(tempsMax));
+      } catch (e) {}
+      if (alerte) alert("Paramètres enregistrés !");
+    }
 
     function demarrerQuiz() {
       indexActuel = 0; score = 0;
       document.getElementById("ecran-accueil").classList.add("cache");
       document.getElementById("ecran-resultat").classList.add("cache");
-      document.getElementById("ecran-quiz").classList.remove("cache");
+      document.getElementById("ecran-jeu").classList.remove("cache");
       afficherQuestion();
     }
 
     function afficherQuestion() {
+      clearInterval(timer);
       const q = questions[indexActuel];
-      document.getElementById("numero-question").textContent = "Question " + (indexActuel + 1) + " / " + questions.length;
+      document.getElementById("numero-question").textContent = "Question " + (indexActuel + 1) + "/" + questions.length;
       document.getElementById("score-actuel").textContent = "Score : " + score;
-      document.getElementById("progress-fill").style.width = ((indexActuel / questions.length) * 100) + "%";
       document.getElementById("categorie").textContent = q.categorie;
       document.getElementById("question-texte").textContent = q.question;
-      const zoneOptions = document.getElementById("options");
-      zoneOptions.innerHTML = "";
       document.getElementById("explication").style.display = "none";
       document.getElementById("btn-suivant").style.display = "none";
+
+      const zone = document.getElementById("options");
+      zone.innerHTML = "";
+      const lettres = ["A", "B", "C", "D"];
       q.options.forEach((opt, i) => {
         const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.textContent = opt;
-        btn.onclick = () => verifierReponse(i, btn);
-        zoneOptions.appendChild(btn);
+        btn.className = "option-btn opt-" + i;
+        btn.innerHTML = '<span class="lettre">' + lettres[i] + '</span><span>' + opt + '</span>';
+        btn.onclick = () => validerReponse(i);
+        zone.appendChild(btn);
       });
+
+      lancerChrono();
     }
 
-    function verifierReponse(choixIndex, boutonClique) {
+    function lancerChrono() {
+      const badge = document.getElementById("chrono-texte");
+      const barre = document.getElementById("chrono-fill");
+      if (tempsMax === 0) {
+        badge.textContent = "∞ Libre"; badge.style.background = "#009A44";
+        barre.style.width = "100%"; barre.style.background = "#009A44";
+        return;
+      }
+      tempsRestant = tempsMax;
+      majVisuelChrono();
+      timer = setInterval(() => {
+        tempsRestant--;
+        majVisuelChrono();
+        if (tempsRestant <= 0) {
+          clearInterval(timer);
+          validerReponse(-1);
+        }
+      }, 1000);
+    }
+
+    function majVisuelChrono() {
+      const badge = document.getElementById("chrono-texte");
+      const barre = document.getElementById("chrono-fill");
+      const pct = (tempsRestant / tempsMax) * 100;
+      badge.textContent = "⏱ " + tempsRestant + "s";
+      barre.style.width = pct + "%";
+      const couleur = pct > 50 ? "#009A44" : (pct > 25 ? "#FF8200" : "#DC2626");
+      badge.style.background = couleur;
+      barre.style.background = couleur;
+    }
+
+    function validerReponse(choix) {
+      clearInterval(timer);
       const q = questions[indexActuel];
-      const tousBoutons = document.querySelectorAll(".option-btn");
-      tousBoutons.forEach(btn => btn.disabled = true);
-      if (choixIndex === q.reponse) {
-        boutonClique.classList.add("correct");
+      const btns = document.querySelectorAll(".option-btn");
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.add("dim");
+        if (i === q.reponse) b.classList.add("bon");
+      });
+      if (choix === q.reponse) {
         score++;
         document.getElementById("score-actuel").textContent = "Score : " + score;
-      } else {
-        boutonClique.classList.add("incorrect");
-        tousBoutons[q.reponse].classList.add("correct");
+      } else if (choix >= 0) {
+        btns[choix].classList.add("faux");
       }
-      const zoneExplication = document.getElementById("explication");
-      zoneExplication.textContent = q.explication;
-      zoneExplication.style.display = "block";
-      const btnSuivant = document.getElementById("btn-suivant");
-      btnSuivant.textContent = (indexActuel === questions.length - 1) ? "Voir mon score final →" : "Question suivante →";
-      btnSuivant.style.display = "block";
+      const exp = document.getElementById("explication");
+      exp.textContent = (choix === -1 ? "⏰ Temps écoulé ! " : "") + q.explication;
+      exp.style.display = "block";
+      const btnNext = document.getElementById("btn-suivant");
+      btnNext.textContent = (indexActuel === questions.length - 1) ? "Voir le résultat final →" : "Question suivante →";
+      btnNext.style.display = "block";
     }
 
     function questionSuivante() {
       indexActuel++;
       if (indexActuel < questions.length) afficherQuestion();
-      else afficherResultat();
+      else terminerQuiz();
     }
 
-    function afficherResultat() {
-      document.getElementById("ecran-quiz").classList.add("cache");
+    function terminerQuiz() {
+      document.getElementById("ecran-jeu").classList.add("cache");
       document.getElementById("ecran-resultat").classList.remove("cache");
-      document.getElementById("score-final").textContent = score + "/" + questions.length;
-      const msg = document.getElementById("message-final");
-      const conseil = document.getElementById("conseil-final");
-      if (score >= 7) {
-        msg.textContent = "Excellent travail !"; msg.style.color = "#009A44";
-        conseil.textContent = "Tu maîtrises très bien la culture générale ivoirienne et le numérique.";
-      } else if (score >= 4) {
-        msg.textContent = "Bon résultat !"; msg.style.color = "#FF8200";
-        conseil.textContent = "Tu as de bonnes bases. Rejoue pour viser le 8/8 !";
-      } else {
-        msg.textContent = "Continue d'apprendre !"; msg.style.color = "#FF8200";
-        conseil.textContent = "Recommence le quiz pour mémoriser les bonnes réponses.";
+      document.getElementById("score-final").textContent = score + " / " + questions.length;
+      document.getElementById("message-final").textContent = score >= 6 ? "Félicitations " + nomJoueur + " !" : "Bien essayé " + nomJoueur + " !";
+      document.getElementById("conseil-final").textContent = "Ton score a été enregistré dans l'onglet Scores en bas.";
+
+      historiqueScores.unshift({ nom: nomJoueur, score: score + "/" + questions.length, date: new Date().toLocaleDateString("fr-FR") });
+      try { localStorage.setItem("ci_scores", JSON.stringify(historiqueScores.slice(0, 15))); } catch (e) {}
+    }
+
+    function afficherTableScores() {
+      const tbody = document.getElementById("table-scores-corps");
+      if (historiqueScores.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#64748B;">Aucune partie jouée pour le moment.</td></tr>';
+        return;
       }
+      tbody.innerHTML = historiqueScores.map(s => "<tr><td>" + s.nom + "</td><td><b>" + s.score + "</b></td><td>" + s.date + "</td></tr>").join("");
+    }
+
+    function effacerScores() {
+      historiqueScores = [];
+      try { localStorage.removeItem("ci_scores"); } catch (e) {}
+      afficherTableScores();
+      alert("Table des scores effacée.");
     }
   </script>
 </body>
